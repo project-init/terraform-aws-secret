@@ -16,3 +16,8 @@ output "secret_name" {
   description = "The name of the secret"
   value       = aws_secretsmanager_secret.secret.name
 }
+
+output "secret_policy_arn" {
+  description = "The readonly policy for the secret."
+  value = aws_iam_policy.api_secret_policy.arn
+}
