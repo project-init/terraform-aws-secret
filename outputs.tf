@@ -19,5 +19,5 @@ output "secret_name" {
 
 output "secret_policy_arn" {
   description = "The readonly policy for the secret."
-  value = aws_iam_policy.api_secret_policy.arn
+  value       = aws_iam_policy.api_secret_policy.arn
 }
