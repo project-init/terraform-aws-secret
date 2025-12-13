@@ -7,6 +7,34 @@ resource "aws_secretsmanager_secret" "secret" {
   kms_key_id              = aws_kms_key.secret.arn
 }
 
+data "aws_iam_policy_document" "api_secret_policy" {
+  version = "2012-10-17"
+  statement {
+    effect = "Allow"
+    actions = [
+      "secretsmanager:GetSecretValue",
+    ]
+    resources = [
+      aws_secretsmanager_secret.secret.arn
+    ]
+  }
+
+  statement {
+    effect = "Allow"
+    actions = [
+      "kms:Decrypt",
+    ]
+    resources = [
+      aws_kms_key.secret.arn
+    ]
+  }
+}
+
+resource "aws_iam_policy" "api_secret_policy" {
+  name   = "${var.secret_name}-${var.environment}-readonly-policy"
+  policy = data.aws_iam_policy_document.api_secret_policy.json
+}
+
 resource "aws_secretsmanager_secret_version" "secret" {
   secret_id     = aws_secretsmanager_secret.secret.id
   secret_string = jsonencode(var.secret_map)
